@@ -1,5 +1,5 @@
 param(
-    [string[]]$nomOU = (Import-Csv ".\unitats.csv").nomOU,
+    [string[]]$nomOU = (Import-Csv ".\Dades\unitats.csv").nomOU,
 
     [string]$ruta = "DC=musiccloud,DC=local"
 )
@@ -52,6 +52,6 @@ if (Comprovar-Ruta -ruta $ruta) {
 }
 else {
     Write-Host "No existeix la ruta: $ruta"
-    Write-Error "$ruta [ERR] No existeix la ruta" 2> ".\infoOU.err"
+    Write-Error "$ruta [ERR] No existeix la ruta" 2> ".\Log\infoOU.err"
     exit
 }
