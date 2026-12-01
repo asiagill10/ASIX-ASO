@@ -11,6 +11,5 @@
 ### **Exemple**
 
 ```powershell
-& '.\Creacio OU Fitxers.ps1'
+& '.\CrearOU.ps1'
 ```
-
