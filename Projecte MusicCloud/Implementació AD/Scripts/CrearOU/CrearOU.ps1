@@ -28,7 +28,8 @@ function Crear-OU {
 
         try {
             $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
-            Write-Host "L'OU $nom ja existeix."
+            $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+            Write-Information "$data [INFO] L'OU '$nom' ja existeix." 6>> ".\Log\infoOU.err"
         }
         catch {
             $OU = $null
@@ -52,6 +53,6 @@ if (Comprovar-Ruta -ruta $ruta) {
 }
 else {
     Write-Host "No existeix la ruta: $ruta"
-    Write-Error "$ruta [ERR] No existeix la ruta" 2> ".\Log\infoOU.err"
+    Write-Error "$ruta [ERR] No existeix la ruta" 2>> ".\Log\errorOU.err"
     exit
 }
