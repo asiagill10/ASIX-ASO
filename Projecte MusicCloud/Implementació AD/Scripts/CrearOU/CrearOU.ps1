@@ -1,8 +1,10 @@
 param(
-    [string[]]$nomOU = (Import-Csv ".\Dades\unitats.csv").nomOU,
+    [string]$fitxer = ".\Dades\unitats.csv",
 
     [string]$ruta = "DC=musiccloud,DC=local"
 )
+
+$dades = Import-Csv $fitxer
 
 function Comprovar-Ruta {
     param(
@@ -41,14 +43,22 @@ function Registrar {
 
 function Crear-OU {
     param(
-        [string[]]$nomOU,
+        [array]$dades,
         [string]$ruta
     )
 
-    foreach ($nom in $nomOU) {
+    foreach ($ou in $dades) {
+    $nom = $ou.NomOU
+    $rutaOU = $ou.Ruta
+    if ($rutaOU -eq "") {
+        $rutaOU = $ruta
+    }
+    else {
+        $rutaOU = "$rutaOU,$ruta"
+    }
 
         try {
-            $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
+            $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$rutaOU" -ErrorAction Stop
             Registrar -tipus "WARN" -missatge "L'OU '$nom' ja existeix."
         }
         catch {
@@ -57,7 +67,7 @@ function Crear-OU {
 
         if ($OU -eq $null) {
             try {
-                New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+                New-ADOrganizationalUnit -Name $nom -Path $rutaOU -ErrorAction Stop
                 Write-Host "L'OU '$nom' s'ha creat correctament."
             }
             catch {
@@ -69,7 +79,7 @@ function Crear-OU {
 }
 
 if (Comprovar-Ruta -ruta $ruta) {
-    Crear-OU -nomOU $nomOU -ruta $ruta
+    Crear-OU -dades $dades -ruta $ruta
 }
 else {
     Registrar -tipus "ERROR" -missatge "No existeix la ruta: $ruta"
