@@ -18,6 +18,27 @@ function Comprovar-Ruta {
     }
 }
 
+function Registrar {
+    param(
+        [string]$tipus,
+        [string]$missatge
+    )
+
+    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+
+    switch ($tipus) {
+        "INFO" {
+            Write-Information "$data [INFO] $missatge" 6>> ".\Log\infoOU.log"
+        }
+        "WARN" {
+            Write-Warning "$data [WARN] $missatge" 3>> ".\Log\warningOU.warn"
+        }
+        "ERROR" {
+            Write-Error "$data [ERR] $missatge" 2>> ".\Log\errorOU.err"
+        }
+    }
+}
+
 function Crear-OU {
     param(
         [string[]]$nomOU,
@@ -28,8 +49,7 @@ function Crear-OU {
 
         try {
             $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
-            $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-            Write-Warning "$data [WARN] L'OU '$nom' ja existeix." 3>> ".\Log\warningOU.warn"
+            Registrar -tipus "WARN" -missatge "L'OU '$nom' ja existeix."
         }
         catch {
             $OU = $null
