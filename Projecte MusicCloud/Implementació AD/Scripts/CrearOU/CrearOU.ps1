@@ -72,7 +72,6 @@ if (Comprovar-Ruta -ruta $ruta) {
     Crear-OU -nomOU $nomOU -ruta $ruta
 }
 else {
-    Write-Host "No existeix la ruta: $ruta"
-    Write-Error "$ruta [ERR] No existeix la ruta" 2>> ".\Log\errorOU.err"
+    Registrar -tipus "ERROR" -missatge "No existeix la ruta: $ruta"
     exit
 }
