@@ -29,7 +29,7 @@ function Crear-OU {
         try {
             $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
             $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-            Write-Information "$data [INFO] L'OU '$nom' ja existeix." 6>> ".\Log\infoOU.err"
+            Write-Warning "$data [WARN] L'OU '$nom' ja existeix." 3>> ".\Log\warningOU.warn"
         }
         catch {
             $OU = $null
