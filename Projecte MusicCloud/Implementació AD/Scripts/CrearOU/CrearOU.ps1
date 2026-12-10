@@ -1,10 +1,7 @@
 param(
     [string]$fitxer = ".\Dades\unitats.csv",
-
     [string]$ruta = "DC=musiccloud,DC=local"
 )
-
-$dades = Import-Csv $fitxer
 
 function Comprovar-Ruta {
     param(
@@ -20,7 +17,7 @@ function Comprovar-Ruta {
     }
 }
 
-function Registrar {
+function Registrar-Log {
     param(
         [string]$tipus,
         [string]$missatge
@@ -59,7 +56,7 @@ function Crear-OU {
 
         try {
             $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$rutaOU" -ErrorAction Stop
-            Registrar -tipus "WARN" -missatge "L'OU '$nom' ja existeix."
+            Registrar-Log -tipus "WARN" -missatge "L'OU '$nom' ja existeix."
         }
         catch {
             $OU = $null
@@ -68,20 +65,28 @@ function Crear-OU {
         if ($OU -eq $null) {
             try {
                 New-ADOrganizationalUnit -Name $nom -Path $rutaOU -ErrorAction Stop
-                Registrar -tipus "INFO" -missatge "L'OU '$nom' s'ha creat correctament."
+                Registrar-Log -tipus "INFO" -missatge "L'OU '$nom' s'ha creat correctament."
             }
             catch {
                 $_.Exception.Message
-                Registrar -tipus "ERROR" -missatge "No s'ha pogut crear l'OU '$nom'."
+                Registrar-Log -tipus "ERROR" -missatge "No s'ha pogut crear l'OU '$nom'."
             }
         }
     }
+}
+
+if (Test-Path $fitxer) {
+    $dades = Import-Csv $fitxer
+}
+else {
+    Registrar-Log -tipus "ERROR" -missatge "No existeix el fitxer: $fitxer"
+    exit
 }
 
 if (Comprovar-Ruta -ruta $ruta) {
     Crear-OU -dades $dades -ruta $ruta
 }
 else {
-    Registrar -tipus "ERROR" -missatge "No existeix la ruta: $ruta"
+    Registrar-Log -tipus "ERROR" -missatge "No existeix la ruta: $ruta"
     exit
 }
