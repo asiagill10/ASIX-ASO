@@ -68,11 +68,11 @@ function Crear-OU {
         if ($OU -eq $null) {
             try {
                 New-ADOrganizationalUnit -Name $nom -Path $rutaOU -ErrorAction Stop
-                Write-Host "L'OU '$nom' s'ha creat correctament."
+                Registrar -tipus "INFO" -missatge "L'OU '$nom' s'ha creat correctament."
             }
             catch {
-                Write-Host "No s'ha pogut crear l'OU '$nom'."
-                Write-Host $_.Exception.Message
+                $_.Exception.Message
+                Registrar -tipus "ERROR" -missatge "No s'ha pogut crear l'OU '$nom'."
             }
         }
     }
