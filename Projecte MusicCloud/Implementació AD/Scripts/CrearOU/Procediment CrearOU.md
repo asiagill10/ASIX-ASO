@@ -88,3 +88,25 @@ A part del cas en què tot funciona correctament, he previst diferents situacion
 | La ruta d'una OU no és vàlida | La columna `Ruta` indica una OU que no existeix. |
 | L'OU ja existeix | L'script s'executa per segona vegada amb les mateixes dades. |
 | No es pot crear una OU | Es produeix un error durant l'execució de `New-ADOrganizationalUnit`. |
+
+## 5. Què fa l'script en cada situació
+
+He decidit com ha de reaccionar l'script davant de cadascun d'aquests casos:
+
+| Situació | Comportament de l'script |
+|---|---|
+| El fitxer CSV no existeix | Registra l'error i cancel·la l'execució. |
+| La ruta principal no és vàlida | Registra l'error i cancel·la l'execució. |
+| La ruta d'una OU no és vàlida | Registra l'error i continua amb la següent OU. |
+| L'OU ja existeix | Registra un avís, no la torna a crear i continua. |
+| No es pot crear una OU | Registra l'error i continua amb la següent OU. |
+
+Per registrar els missatges, he creat la funció `Registrar-Log`, que classifica els esdeveniments en tres nivells:
+
+| Nivell | Fitxer | Ús |
+|---|---|---|
+| INFO | `infoOU.log` | Quan una OU s'ha creat correctament. |
+| WARN | `warningOU.warn` | Quan una OU ja existeix. |
+| ERROR | `errorOU.err` | Quan es produeix un error. |
+
+Cada missatge inclou la data i l'hora.
