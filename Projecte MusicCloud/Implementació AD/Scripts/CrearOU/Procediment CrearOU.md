@@ -76,3 +76,15 @@ Copies_Seguretat,"OU=Comptes_Servei,OU=MusicCloud"
 ```
 
 L'script importa aquestes dades amb `Import-Csv` i utilitza la ruta del paràmetre `-ruta` com a base del domini.
+
+## 4. Situacions no normals
+
+A part del cas en què tot funciona correctament, he previst diferents situacions que poden provocar errors:
+
+| Situació | Exemple |
+|---|---|
+| El fitxer CSV no existeix | El nom del fitxer està mal escrit o no es troba a la carpeta indicada. |
+| La ruta principal no és vàlida | El domini o la ruta indicada amb `-ruta` no existeix. |
+| La ruta d'una OU no és vàlida | La columna `Ruta` indica una OU que no existeix. |
+| L'OU ja existeix | L'script s'executa per segona vegada amb les mateixes dades. |
+| No es pot crear una OU | Es produeix un error durant l'execució de `New-ADOrganizationalUnit`. |
