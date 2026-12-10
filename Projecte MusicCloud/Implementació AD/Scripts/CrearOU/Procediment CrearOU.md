@@ -110,3 +110,51 @@ Per registrar els missatges, he creat la funció `Registrar-Log`, que classifica
 | ERROR | `errorOU.err` | Quan es produeix un error. |
 
 Cada missatge inclou la data i l'hora.
+
+## 6. Comprovacions i proves
+
+Per executar l'script des de la carpeta on es troba:
+
+```powershell
+.\CrearOU.ps1
+```
+
+També puc modificar els paràmetres en executar-lo.
+
+**Prova 1. Fitxer CSV inexistent**
+
+```powershell
+.\CrearOU.ps1 -fitxer ".\Dades\fitxer_inexistent.csv"
+```
+
+Resultat esperat: registrar l'error i cancel·lar l'execució.
+
+**Prova 2. Ruta principal incorrecta**
+
+```powershell
+.\CrearOU.ps1 -ruta "DC=hola,DC=adeu"
+```
+
+Resultat esperat: registrar l'error i no iniciar la creació de les OUs.
+
+**Prova 3. OU que ja existeix**
+
+Torno a executar l'script després d'haver creat les OUs correctament:
+
+```powershell
+.\CrearOU.ps1
+```
+
+Resultat esperat: detectar les OUs existents, registrar un avís i no duplicar-les.
+
+**Comprovar els fitxers de registre**
+
+```powershell
+Get-Content .\Log\infoOU.log
+Get-Content .\Log\warningOU.warn
+Get-Content .\Log\errorOU.err
+```
+
+Aquests resultats s'han de completar després d'executar les proves al servidor.
+
+**Conclusió:** l'script permet crear les OUs de MusicCloud a partir d'un fitxer CSV, comprovar si ja existeixen i gestionar diferents situacions d'error. A més, registra les operacions en fitxers de log separats.
