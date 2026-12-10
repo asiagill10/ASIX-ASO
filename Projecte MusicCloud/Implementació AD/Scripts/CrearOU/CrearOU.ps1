@@ -89,4 +89,4 @@ if (Comprovar-Ruta -ruta $ruta) {
 else {
     Registrar-Log -tipus "ERROR" -missatge "No existeix la ruta: $ruta"
     exit
-}
+}   
