@@ -20,3 +20,15 @@ Per comprovar que s'ha creat correctament:
 ```powershell
 Get-ADOrganizationalUnit -Identity "OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local"
 ```
+
+## 2. Parts variables i parts fixes
+
+Un cop identificada la comanda principal, distingeixo les parts que canvien i les que es mantenen igual:
+
+| Part de la comanda | Tipus | Motiu |
+|---|---|---|
+| `New-ADOrganizationalUnit` | Fixa | Sempre utilitzo la mateixa comanda per crear OUs. |
+| `-Name` | Variable | Cada OU té un nom diferent. |
+| `-Path` | Variable | Cada OU pot tenir una ubicació diferent dins del domini. |
+
+Les parts variables es llegeixen des d'un fitxer CSV, de manera que puc afegir o modificar OUs sense haver de canviar el codi.
