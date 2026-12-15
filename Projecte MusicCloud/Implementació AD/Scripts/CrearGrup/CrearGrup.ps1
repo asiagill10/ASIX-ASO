@@ -53,7 +53,11 @@ function Crear-Grup {
     }
     if (($Grup -ne $null) -and ($GrupPare -ne "")) {
         try {
-            Add-ADGroupMember -Identity $GrupPare -Members $nom -ErrorAction Stop
+            $membres = Get-ADGroupMember -Identity $GrupPare -ErrorAction Stop
+
+            if ($membres.SamAccountName -notcontains $nom) {
+                Add-ADGroupMember -Identity $GrupPare -Members $nom -ErrorAction Stop
+            }
         }
         catch {
             $_.Exception.Message
