@@ -1,6 +1,6 @@
 param(
     [string]$fitxer = ".\Dades\grups.csv",
-    [string]$ruta = "DC=musiccloud,DC=local",
+    [string]$ruta = "OU=MusicCloud,DC=musiccloud,DC=local",
     [string]$scope = "Global",
     [string]$categoria = "Security"
 )
@@ -73,7 +73,3 @@ else {
     Write-Host "No existeix la ruta: $ruta"
     exit
 }
-
-Get-ADGroup -SearchBase "OU=Grups,DC=musiccloud,DC=local" -Filter * | Format-Table Name, GroupScope, GroupCategory, DistinguishedName
-
-Get-ADOrganizationalUnit -Identity "OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local"
