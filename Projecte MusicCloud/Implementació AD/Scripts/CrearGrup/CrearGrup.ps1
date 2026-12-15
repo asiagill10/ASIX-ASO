@@ -1,14 +1,7 @@
 param(
-    [Parameter(Mandatory=$true)]
-    [string]$nomGrup,
-
-    [Parameter(Mandatory=$false)]
+    [string]$fitxer = ".\Dades\grups.csv",
     [string]$ruta = "DC=musiccloud,DC=local",
-
-    [Parameter(Mandatory=$false)]
     [string]$scope = "Global",
-
-    [Parameter(Mandatory=$false)]
     [string]$categoria = "Security"
 )
 
