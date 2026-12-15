@@ -53,7 +53,6 @@ function Crear-OU {
     else {
         $rutaOU = "$rutaOU,$ruta"
     }
-
         try {
             $OU = Get-ADOrganizationalUnit -Identity "OU=$nom,$rutaOU" -ErrorAction Stop
             Registrar-Log -tipus "WARN" -missatge "L'OU '$nom' ja existeix."
