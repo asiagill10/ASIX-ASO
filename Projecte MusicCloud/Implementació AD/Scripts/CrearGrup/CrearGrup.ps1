@@ -1,30 +1,11 @@
+Import-Module "$PSScriptRoot\..\Modul_Registrar-Log.psm1" -Force -DisableNameChecking
+
 param(
     [string]$fitxer = ".\Dades\grups.csv",
     [string]$ruta = "OU=MusicCloud,DC=musiccloud,DC=local",
     [string]$scope = "Global",
     [string]$categoria = "Security"
 )
-
-function Registrar-Log {
-    param(
-        [string]$tipus,
-        [string]$missatge
-    )
-
-    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-
-    switch ($tipus) {
-        "INFO" {
-            Write-Information "$data [INFO] $missatge" 6>> ".\Log\infoOU.log"
-        }
-        "WARN" {
-            Write-Warning "$data [WARN] $missatge" 3>> ".\Log\warningOU.warn"
-        }
-        "ERROR" {
-            Write-Error "$data [ERR] $missatge" 2>> ".\Log\errorOU.err"
-        }
-    }
-}
 
 function Comprovar-Ruta {
     param(
@@ -36,6 +17,7 @@ function Comprovar-Ruta {
         return $true
     }
     catch {
+        Registrar-Log -tipus "ERROR" -missatge "No existeix la ruta"
         return $false
     }
 }
@@ -53,6 +35,7 @@ function Crear-Grup {
         Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
     }
     catch {
+        Registrar-Log -tipus "ERROR" -missatge "No existeix la ruta '$rutaOU' per crear el grup '$nom'."
         return
     }
 
