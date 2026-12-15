@@ -45,6 +45,15 @@ function Crear-Grup {
     if ($Grup -eq $null) {
         try {
             New-ADGroup -Name $nom -Path $rutaOU -GroupScope $scope -GroupCategory $categoria -ErrorAction Stop
+            $Grup = Get-ADGroup -Identity $nom -ErrorAction Stop
+        }
+        catch {
+            $_.Exception.Message
+        }
+    }
+    if (($Grup -ne $null) -and ($GrupPare -ne "")) {
+        try {
+            Add-ADGroupMember -Identity $GrupPare -Members $nom -ErrorAction Stop
         }
         catch {
             $_.Exception.Message
@@ -65,7 +74,6 @@ if (Comprovar-Ruta -ruta $ruta) {
         $nom = $grup.Nom
         $rutaOU = "$($grup.Ruta),$ruta"
         $GrupPare = $grup.GrupPare
-
         Crear-Grup -nom $nom -rutaOU $rutaOU -GrupPare $GrupPare -scope $scope -categoria $categoria
     }
 }
