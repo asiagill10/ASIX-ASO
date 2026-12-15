@@ -18,3 +18,13 @@ function Comprovar-Ruta {
         return $false
     }
 }
+
+function Crear-Grup {
+    param([string]$nom, [string]$rutaOU, [string]$GrupPare)
+
+    try {
+        Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
+    }
+    catch {
+        return
+    }
