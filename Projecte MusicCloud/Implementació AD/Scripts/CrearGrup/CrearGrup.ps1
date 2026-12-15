@@ -20,7 +20,11 @@ function Comprovar-Ruta {
 }
 
 function Crear-Grup {
-    param([string]$nom, [string]$rutaOU, [string]$GrupPare)
+    param(
+        [string]$nom, 
+        [string]$rutaOU, 
+        [string]$GrupPare
+        )
 
     try {
         Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
@@ -28,4 +32,12 @@ function Crear-Grup {
     catch {
         return
     }
+}   
+
+if (Test-Path $fitxer) {
+    $dades = Import-Csv $fitxer
+}
+else {
+    Write-Host "No existeix el fitxer: $fitxer"
+    exit
 }
