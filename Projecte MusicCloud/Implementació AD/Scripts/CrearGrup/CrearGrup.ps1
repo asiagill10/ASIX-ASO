@@ -52,8 +52,6 @@ function Crear-Grup {
     }
 } 
 
-
-
 if (Test-Path $fitxer) {
     $dades = Import-Csv $fitxer
 }
@@ -61,3 +59,21 @@ else {
     Write-Host "No existeix el fitxer: $fitxer"
     exit
 }
+
+if (Comprovar-Ruta -ruta $ruta) {
+    foreach ($grup in $dades) {
+        $nom = $grup.Nom
+        $rutaOU = "$($grup.Ruta),$ruta"
+        $GrupPare = $grup.GrupPare
+
+        Crear-Grup -nom $nom -rutaOU $rutaOU -GrupPare $GrupPare -scope $scope -categoria $categoria
+    }
+}
+else {
+    Write-Host "No existeix la ruta: $ruta"
+    exit
+}
+
+Get-ADGroup -SearchBase "OU=Grups,DC=musiccloud,DC=local" -Filter * | Format-Table Name, GroupScope, GroupCategory, DistinguishedName
+
+Get-ADOrganizationalUnit -Identity "OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local"
