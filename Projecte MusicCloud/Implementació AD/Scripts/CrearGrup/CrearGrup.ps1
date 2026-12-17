@@ -72,7 +72,7 @@ function Crear-Grup {
             }
         }
         catch {
-            $_.Exception.Message
+            Registrar-Log -tipus "ERROR" -missatge "No s'ha pogut afegir el grup '$nom' dins del grup '$GrupPare'. Detall: $($_.Exception.Message)"
         }
     }
 } 
