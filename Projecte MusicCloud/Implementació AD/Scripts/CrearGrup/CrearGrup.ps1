@@ -48,9 +48,11 @@ function Crear-Grup {
         try {
             New-ADGroup -Name $nom -Path $rutaOU -GroupScope $scope -GroupCategory $categoria -ErrorAction Stop
             $Grup = Get-ADGroup -Identity $nom -ErrorAction Stop
+            Registrar-Log -tipus "INFO" -missatge "El grup '$nom' s'ha creat correctament."
         }
         catch {
-            $_.Exception.Message
+            Registrar-Log -tipus "ERROR" -missatge "No s'ha pogut crear el grup '$nom'. Detall: $($_.Exception.Message)"
+            return
         }
     }
     if (($Grup -ne $null) -and ($GrupPare -ne "")) {
@@ -69,25 +71,23 @@ function Crear-Grup {
 
 Import-Module ".\..\Modul_Registrar-Log.psm1" -Force
 
-Get-Command Registrar-Log
+if (Test-Path $fitxer) {
+    $dades = Import-Csv $fitxer
+}
+else {
+    Write-Host "No existeix el fitxer: $fitxer"
+    exit
+}
 
-# if (Test-Path $fitxer) {
-#     $dades = Import-Csv $fitxer
-# }
-# else {
-#     Write-Host "No existeix el fitxer: $fitxer"
-#     exit
-# }
-
-# if (Comprovar-Ruta -ruta $ruta) {
-#     foreach ($grup in $dades) {
-#         $nom = $grup.Nom
-#         $rutaOU = "$($grup.Ruta),$ruta"
-#         $GrupPare = $grup.GrupPare
-#         Crear-Grup -nom $nom -rutaOU $rutaOU -GrupPare $GrupPare -scope $scope -categoria $categoria
-#     }
-# }
-# else {
-#     Write-Host "No existeix la ruta: $ruta"
-#     exit
-# }
+if (Comprovar-Ruta -ruta $ruta) {
+    foreach ($grup in $dades) {
+        $nom = $grup.Nom
+        $rutaOU = "$($grup.Ruta),$ruta"
+        $GrupPare = $grup.GrupPare
+        Crear-Grup -nom $nom -rutaOU $rutaOU -GrupPare $GrupPare -scope $scope -categoria $categoria
+    }
+}
+else {
+    Write-Host "No existeix la ruta: $ruta"
+    exit
+}
