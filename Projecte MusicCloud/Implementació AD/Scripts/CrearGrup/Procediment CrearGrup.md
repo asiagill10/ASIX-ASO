@@ -50,3 +50,48 @@ Un cop identificades les comandes principals, distingeixo les parts que canvien 
 
 Les parts variables es llegeixen des d'un fitxer CSV o es defineixen mitjançant els paràmetres de l'script. Això permet afegir o modificar grups sense haver de canviar el codi.
 
+## 3. Fitxer de dades d'entrada
+
+Creo el fitxer `grups.csv` amb tres columnes:
+
+- `Nom`: conté el nom del grup que vull crear.
+- `Ruta`: indica dins de quina OU s'ha de crear el grup.
+- `GrupPare`: indica el grup dins del qual s'ha d'afegir el grup creat. Si queda buit, no s'afegeix a cap altre grup.
+
+Conté les següents dades:
+
+```csv
+Nom,Ruta,GrupPare
+GRP_Direccio,OU=Grups,
+GRP_Administracio,OU=Grups,
+GRP_SuportTecnic,OU=Grups,
+GRP_ProduccioMusical,OU=Grups,
+GRP_Informatica,OU=Grups,
+GRP_Administradors,OU=Grups,
+GRP_CapAdministracio,OU=Grups,GRP_Administracio
+GRP_CapSuportTecnic,OU=Grups,GRP_SuportTecnic
+GRP_CapProdMusical,OU=Grups,GRP_ProduccioMusical
+GRP_CapInformatica,OU=Grups,GRP_Informatica
+```
+
+L'script importa aquestes dades amb `Import-Csv` i utilitza la ruta del paràmetre `-ruta` com a base. Per defecte, aquesta ruta és:
+
+```text
+OU=MusicCloud,DC=musiccloud,DC=local
+```
+
+Per tant, la ruta final de creació dels grups és:
+
+```text
+OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
+```
+
+Els paràmetres de l'script són:
+
+| Paràmetre    | Valor per defecte                      | Funció                            |
+| ------------ | -------------------------------------- | --------------------------------- |
+| `-fitxer`    | `.\Dades\grups.csv`                    | Indica el fitxer CSV d'entrada.   |
+| `-ruta`      | `OU=MusicCloud,DC=musiccloud,DC=local` | Indica la ruta base del domini.   |
+| `-scope`     | `Global`                               | Defineix l'àmbit dels grups.      |
+| `-categoria` | `Security`                             | Defineix la categoria dels grups. |
+
