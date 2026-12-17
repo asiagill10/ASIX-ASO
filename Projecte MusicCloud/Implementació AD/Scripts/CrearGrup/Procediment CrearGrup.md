@@ -163,3 +163,11 @@ Torno a executar l'script:
 ```
 
 Resultat obtingut: l'script detecta que els grups ja existeixen i registra un `WARN`. També detecta que les relacions entre grups ja estan creades i no les duplica.
+
+**Prova 3. Fitxer CSV inexistent**
+
+```powershell
+.\CrearGrup.ps1 -fitxer ".\Dades\fitxer_inexistent.csv"
+```
+
+Resultat obtingut: registra un error indicant que no existeix el fitxer i cancel·la l'execució.
