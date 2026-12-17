@@ -1,0 +1,14 @@
+2026-12-17 15:59:49 [INFO] El grup 'GRP_Direccio' s'ha creat correctament.
+2026-12-17 15:59:49 [INFO] El grup 'GRP_Administracio' s'ha creat correctament.
+2026-12-17 15:59:50 [INFO] El grup 'GRP_SuportTecnic' s'ha creat correctament.
+2026-12-17 15:59:50 [INFO] El grup 'GRP_ProduccioMusical' s'ha creat correctament.
+2026-12-17 15:59:50 [INFO] El grup 'GRP_Informatica' s'ha creat correctament.
+2026-12-17 15:59:50 [INFO] El grup 'GRP_Administradors' s'ha creat correctament.
+2026-12-17 15:59:50 [INFO] El grup 'GRP_CapAdministracio' s'ha creat correctament.
+2026-12-17 15:59:52 [INFO] S'ha afegit el grup 'GRP_CapAdministracio' dins del grup 'GRP_Administracio'.
+2026-12-17 15:59:52 [INFO] El grup 'GRP_CapSuportTecnic' s'ha creat correctament.
+2026-12-17 15:59:52 [INFO] S'ha afegit el grup 'GRP_CapSuportTecnic' dins del grup 'GRP_SuportTecnic'.
+2026-12-17 15:59:52 [INFO] El grup 'GRP_CapProdMusical' s'ha creat correctament.
+2026-12-17 15:59:53 [INFO] S'ha afegit el grup 'GRP_CapProdMusical' dins del grup 'GRP_ProduccioMusical'.
+2026-12-17 15:59:53 [INFO] El grup 'GRP_CapInformatica' s'ha creat correctament.
+2026-12-17 15:59:54 [INFO] S'ha afegit el grup 'GRP_CapInformatica' dins del grup 'GRP_Informatica'.
