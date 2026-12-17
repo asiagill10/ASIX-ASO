@@ -171,3 +171,21 @@ Resultat obtingut: l'script detecta que els grups ja existeixen i registra un `W
 ```
 
 Resultat obtingut: registra un error indicant que no existeix el fitxer i cancel·la l'execució.
+
+**Prova 4. Ruta principal incorrecta**
+
+```powershell
+.\CrearGrup.ps1 -ruta "OU=NoExisteix,OU=MusicCloud,DC=musiccloud,DC=local"
+```
+
+Resultat obtingut: registra un error indicant que la ruta no existeix i cancel·la l'execució.
+
+**Comprovar els fitxers de registre**
+
+```powershell
+Get-Content .\Log\info.log
+Get-Content .\Log\warning.warn
+Get-Content .\Log\error.err
+```
+
+Aquestes ordres permeten consultar els missatges registrats durant l'execució de l'script.
