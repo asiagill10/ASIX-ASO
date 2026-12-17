@@ -15,7 +15,7 @@ function Comprovar-Ruta {
         return $true
     }
     catch {
-        Registrar-Log -tipus "ERROR" -missatge "No existeix la ruta"
+        Registrar-Log -tipus "ERROR" -missatge "No existeix la ruta: $ruta"
         return $false
     }
 }
