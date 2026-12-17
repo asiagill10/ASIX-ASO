@@ -1,5 +1,3 @@
-Import-Module "$PSScriptRoot\..\Modul_Registrar-Log.psm1" -Force -DisableNameChecking
-
 param(
     [string]$fitxer = ".\Dades\grups.csv",
     [string]$ruta = "OU=MusicCloud,DC=musiccloud,DC=local",
@@ -69,23 +67,27 @@ function Crear-Grup {
     }
 } 
 
-if (Test-Path $fitxer) {
-    $dades = Import-Csv $fitxer
-}
-else {
-    Write-Host "No existeix el fitxer: $fitxer"
-    exit
-}
+Import-Module ".\..\Modul_Registrar-Log.psm1" -Force
 
-if (Comprovar-Ruta -ruta $ruta) {
-    foreach ($grup in $dades) {
-        $nom = $grup.Nom
-        $rutaOU = "$($grup.Ruta),$ruta"
-        $GrupPare = $grup.GrupPare
-        Crear-Grup -nom $nom -rutaOU $rutaOU -GrupPare $GrupPare -scope $scope -categoria $categoria
-    }
-}
-else {
-    Write-Host "No existeix la ruta: $ruta"
-    exit
-}
+Get-Command Registrar-Log
+
+# if (Test-Path $fitxer) {
+#     $dades = Import-Csv $fitxer
+# }
+# else {
+#     Write-Host "No existeix el fitxer: $fitxer"
+#     exit
+# }
+
+# if (Comprovar-Ruta -ruta $ruta) {
+#     foreach ($grup in $dades) {
+#         $nom = $grup.Nom
+#         $rutaOU = "$($grup.Ruta),$ruta"
+#         $GrupPare = $grup.GrupPare
+#         Crear-Grup -nom $nom -rutaOU $rutaOU -GrupPare $GrupPare -scope $scope -categoria $categoria
+#     }
+# }
+# else {
+#     Write-Host "No existeix la ruta: $ruta"
+#     exit
+# }

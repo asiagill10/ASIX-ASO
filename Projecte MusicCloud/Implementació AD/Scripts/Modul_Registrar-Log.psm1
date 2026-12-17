@@ -8,13 +8,13 @@ function Registrar-Log {
 
     switch ($tipus) {
         "INFO" {
-            Write-Information "$data [INFO] $missatge" 6>> ".\Log\infoOU.log"
+            Write-Information "$data [INFO] $missatge" 6>> ".\Log\info.log"
         }
         "WARN" {
-            Write-Warning "$data [WARN] $missatge" 3>> ".\Log\warningOU.warn"
+            Write-Warning "$data [WARN] $missatge" 3>> ".\Log\warning.warn"
         }
         "ERROR" {
-            Write-Error "$data [ERR] $missatge" 2>> ".\Log\errorOU.err"
+            Write-Error "$data [ERR] $missatge" 2>> ".\Log\error.err"
         }
     }   
 }
