@@ -153,3 +153,13 @@ Executo l'script amb el fitxer CSV original:
 ```
 
 Resultat obtingut: els grups s'han creat correctament i s'han registrat els missatges `INFO`. També s'han afegit els grups fills als seus grups pares.
+
+**Prova 2. Grups que ja existeixen**
+
+Torno a executar l'script:
+
+```powershell
+.\CrearGrup.ps1
+```
+
+Resultat obtingut: l'script detecta que els grups ja existeixen i registra un `WARN`. També detecta que les relacions entre grups ja estan creades i no les duplica.
