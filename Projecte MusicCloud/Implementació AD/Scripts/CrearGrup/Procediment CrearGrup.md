@@ -134,3 +134,22 @@ Per registrar els missatges, utilitzo la funció `Registrar-Log`, definida en el
 
 Cada missatge inclou la data i l'hora.
 
+## 6. Comprovacions i proves
+
+Per executar l'script des de la carpeta on es troba:
+
+```powershell
+.\CrearGrup.ps1
+```
+
+També puc modificar els paràmetres en executar-lo.
+
+**Prova 1. Creació dels grups**
+
+Executo l'script amb el fitxer CSV original:
+
+```powershell
+.\CrearGrup.ps1
+```
+
+Resultat obtingut: els grups s'han creat correctament i s'han registrat els missatges `INFO`. També s'han afegit els grups fills als seus grups pares.
