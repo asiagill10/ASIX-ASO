@@ -189,3 +189,6 @@ Get-Content .\Log\error.err
 ```
 
 Aquestes ordres permeten consultar els missatges registrats durant l'execució de l'script.
+
+## Conclusió: 
+L'script permet crear els grups de MusicCloud a partir d'un fitxer CSV, establir relacions entre grups i comprovar si ja existeixen. També gestiona diferents situacions d'error i registra les operacions en fitxers de log separats.
