@@ -1,0 +1,7 @@
+Registrar-Log: C:\Users\Administrador\ASIX-ASO\Projecte MusicCloud\Implementació AD\Scripts\CrearGrup\CrearGrup.ps1:86:5
+Line |
+  86 |      Registrar-Log -tipus "ERROR" -missatge "No existeix el fitxer: $f …
+     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 2026-12-17 15:56:08 [ERR] No existeix el fitxer:
+     | .\Dades\fitxer_inexistent.csv
+
