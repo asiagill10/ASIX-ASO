@@ -34,3 +34,19 @@ Per comprovar els membres d'un grup:
 ```powershell
 Get-ADGroupMember -Identity "GRP_Administracio"
 ```
+
+## 2. Parts variables i parts fixes
+
+Un cop identificades les comandes principals, distingeixo les parts que canvien i les que es mantenen igual:
+
+| Part de la comanda  | Tipus    | Motiu                                                              |
+| ------------------- | -------- | ------------------------------------------------------------------ |
+| `New-ADGroup`       | Fixa     | Sempre utilitzo la mateixa comanda per crear grups.                |
+| `-Name`             | Variable | Cada grup té un nom diferent.                                      |
+| `-Path`             | Variable | Cada grup pot tenir una ubicació diferent dins d'Active Directory. |
+| `-GroupScope`       | Variable | Permet indicar l'àmbit del grup.                                   |
+| `-GroupCategory`    | Variable | Permet indicar la categoria del grup.                              |
+| `Add-ADGroupMember` | Fixa     | Utilitzo aquesta comanda per afegir grups dins d'altres grups.     |
+
+Les parts variables es llegeixen des d'un fitxer CSV o es defineixen mitjançant els paràmetres de l'script. Això permet afegir o modificar grups sense haver de canviar el codi.
+
