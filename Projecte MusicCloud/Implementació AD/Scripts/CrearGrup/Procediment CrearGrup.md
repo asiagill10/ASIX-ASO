@@ -109,3 +109,28 @@ A part del cas en què tot funciona correctament, he previst diferents situacion
 | No es pot crear un grup             | Es produeix un error durant l'execució de `New-ADGroup`.                  |
 | El grup pare no existeix            | El valor de `GrupPare` indica un grup que no es troba a Active Directory. |
 | El grup ja forma part del grup pare | L'script s'executa més d'una vegada i la relació entre grups ja existeix. |
+
+## 5. Què fa l'script en cada situació
+
+He decidit com ha de reaccionar l'script davant de cadascun d'aquests casos:
+
+| Situació                            | Comportament de l'script                                 |
+| ----------------------------------- | -------------------------------------------------------- |
+| El fitxer CSV no existeix           | Registra l'error i cancel·la l'execució.                 |
+| La ruta principal no és vàlida      | Registra l'error i cancel·la l'execució.                 |
+| La ruta d'una OU no és vàlida       | Registra l'error i continua amb el grup següent.         |
+| El grup ja existeix                 | Registra un avís, no el torna a crear i continua.        |
+| No es pot crear un grup             | Registra l'error i continua amb el grup següent.         |
+| El grup pare no existeix            | Registra l'error en intentar consultar els seus membres. |
+| El grup ja forma part del grup pare | Registra un avís i no torna a afegir-lo.                 |
+
+Per registrar els missatges, utilitzo la funció `Registrar-Log`, definida en el mòdul `Modul_Registrar-Log.psm1`, que classifica els esdeveniments en tres nivells:
+
+| Nivell | Fitxer         | Ús                                                                 |
+| ------ | -------------- | ------------------------------------------------------------------ |
+| INFO   | `info.log`     | Quan un grup s'ha creat correctament o s'ha afegit a un grup pare. |
+| WARN   | `warning.warn` | Quan un grup ja existeix o ja forma part del grup pare.            |
+| ERROR  | `error.err`    | Quan es produeix un error.                                         |
+
+Cada missatge inclou la data i l'hora.
+
