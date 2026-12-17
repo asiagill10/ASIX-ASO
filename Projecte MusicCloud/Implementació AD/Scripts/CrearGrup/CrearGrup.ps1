@@ -83,7 +83,7 @@ if (Test-Path $fitxer) {
     $dades = Import-Csv $fitxer
 }
 else {
-    Write-Host "No existeix el fitxer: $fitxer"
+    Registrar-Log -tipus "ERROR" -missatge "No existeix el fitxer: $fitxer"
     exit
 }
 
