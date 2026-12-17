@@ -55,6 +55,9 @@ function Crear-Grup {
             return
         }
     }
+    else {
+        Registrar-Log -tipus "WARN" -missatge "El grup '$nom' ja existeix."
+    }
     if (($Grup -ne $null) -and ($GrupPare -ne "")) {
         try {
             $membres = Get-ADGroupMember -Identity $GrupPare -ErrorAction Stop
