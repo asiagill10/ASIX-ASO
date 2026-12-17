@@ -1,5 +1,5 @@
 Nom,Ruta,GrupPare
-GRP_Direccio,OU=Grups,
+GRP_Direccio,OU=NoExisteix,
 GRP_Administracio,OU=Grups,
 GRP_SuportTecnic,OU=Grups,
 GRP_ProduccioMusical,OU=Grups,

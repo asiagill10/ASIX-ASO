@@ -12,3 +12,11 @@ Line |
      | 2026-12-17 15:57:20 [ERR] No existeix la ruta:
      | OU=NoExisteix,OU=MusicCloud,DC=musiccloud,DC=local
 
+Registrar-Log: C:\Users\Administrador\ASIX-ASO\Projecte MusicCloud\Implementació AD\Scripts\CrearGrup\CrearGrup.ps1:36:9
+Line |
+  36 |          Registrar-Log -tipus "ERROR" -missatge "No existeix la ruta ' …
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 2026-12-17 15:59:30 [ERR] No existeix la ruta
+     | 'OU=NoExisteix,OU=MusicCloud,DC=musiccloud,DC=local' per crear el grup
+     | 'GRP_Direccio'.
+

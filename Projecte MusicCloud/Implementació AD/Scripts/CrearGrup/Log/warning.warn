@@ -12,3 +12,16 @@
 2026-12-17 16:03:29 [WARN] El grup 'GRP_CapProdMusical' ja forma part del grup 'GRP_ProduccioMusical'.
 2026-12-17 16:03:29 [WARN] El grup 'GRP_CapInformatica' ja existeix.
 2026-12-17 16:03:29 [WARN] El grup 'GRP_CapInformatica' ja forma part del grup 'GRP_Informatica'.
+2026-12-17 15:59:30 [WARN] El grup 'GRP_Administracio' ja existeix.
+2026-12-17 15:59:30 [WARN] El grup 'GRP_SuportTecnic' ja existeix.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_ProduccioMusical' ja existeix.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_Informatica' ja existeix.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_Administradors' ja existeix.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_CapAdministracio' ja existeix.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_CapAdministracio' ja forma part del grup 'GRP_Administracio'.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_CapSuportTecnic' ja existeix.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_CapSuportTecnic' ja forma part del grup 'GRP_SuportTecnic'.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_CapProdMusical' ja existeix.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_CapProdMusical' ja forma part del grup 'GRP_ProduccioMusical'.
+2026-12-17 15:59:31 [WARN] El grup 'GRP_CapInformatica' ja existeix.
+2026-12-17 15:59:32 [WARN] El grup 'GRP_CapInformatica' ja forma part del grup 'GRP_Informatica'.
