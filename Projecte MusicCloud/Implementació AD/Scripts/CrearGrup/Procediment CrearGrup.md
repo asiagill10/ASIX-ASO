@@ -95,3 +95,17 @@ Els paràmetres de l'script són:
 | `-scope`     | `Global`                               | Defineix l'àmbit dels grups.      |
 | `-categoria` | `Security`                             | Defineix la categoria dels grups. |
 
+
+## 4. Situacions no normals
+
+A part del cas en què tot funciona correctament, he previst diferents situacions que poden provocar errors:
+
+| Situació                            | Exemple                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| El fitxer CSV no existeix           | El nom del fitxer està mal escrit o no es troba a la carpeta indicada.    |
+| La ruta principal no és vàlida      | La ruta indicada amb `-ruta` no existeix.                                 |
+| La ruta d'una OU no és vàlida       | La columna `Ruta` indica una OU que no existeix.                          |
+| El grup ja existeix                 | L'script s'executa per segona vegada amb les mateixes dades.              |
+| No es pot crear un grup             | Es produeix un error durant l'execució de `New-ADGroup`.                  |
+| El grup pare no existeix            | El valor de `GrupPare` indica un grup que no es troba a Active Directory. |
+| El grup ja forma part del grup pare | L'script s'executa més d'una vegada i la relació entre grups ja existeix. |
