@@ -20,3 +20,12 @@ Line |
      | 'OU=NoExisteix,OU=MusicCloud,DC=musiccloud,DC=local' per crear el grup
      | 'GRP_Direccio'.
 
+Registrar-Log: C:\Users\Administrador\ASIX-ASO\Projecte MusicCloud\Implementació AD\Scripts\CrearGrup\CrearGrup.ps1:75:13
+Line |
+  75 |              Registrar-Log -tipus "ERROR" -missatge "No s'ha pogut afe …
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 2026-12-17 16:02:33 [ERR] No s'ha pogut afegir el grup
+     | 'GRP_CapAdministracio' dins del grup 'GRP_NoExisteix'. Detall: No se puede
+     | encontrar un objeto con la identidad 'GRP_NoExisteix' en
+     | 'DC=musiccloud,DC=local'.
+
