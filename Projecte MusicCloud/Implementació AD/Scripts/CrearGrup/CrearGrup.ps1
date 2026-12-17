@@ -96,6 +96,5 @@ if (Comprovar-Ruta -ruta $ruta) {
     }
 }
 else {
-    Write-Host "No existeix la ruta: $ruta"
     exit
 }
