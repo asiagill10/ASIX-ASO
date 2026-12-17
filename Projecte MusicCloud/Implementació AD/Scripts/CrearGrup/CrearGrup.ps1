@@ -67,6 +67,9 @@ function Crear-Grup {
                 Add-ADGroupMember -Identity $GrupPare -Members $nom -ErrorAction Stop
                 Registrar-Log -tipus "INFO" -missatge "S'ha afegit el grup '$nom' dins del grup '$GrupPare'."
             }
+            else {
+                Registrar-Log -tipus "WARN" -missatge "El grup '$nom' ja forma part del grup '$GrupPare'."
+            }
         }
         catch {
             $_.Exception.Message
