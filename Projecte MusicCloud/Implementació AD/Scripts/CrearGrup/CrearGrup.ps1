@@ -58,12 +58,14 @@ function Crear-Grup {
     else {
         Registrar-Log -tipus "WARN" -missatge "El grup '$nom' ja existeix."
     }
+
     if (($Grup -ne $null) -and ($GrupPare -ne "")) {
         try {
             $membres = Get-ADGroupMember -Identity $GrupPare -ErrorAction Stop
 
             if ($membres.SamAccountName -notcontains $nom) {
                 Add-ADGroupMember -Identity $GrupPare -Members $nom -ErrorAction Stop
+                Registrar-Log -tipus "INFO" -missatge "S'ha afegit el grup '$nom' dins del grup '$GrupPare'."
             }
         }
         catch {
